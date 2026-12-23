@@ -18,11 +18,11 @@ class ParametresSite(models.Model):
         help_text="Facultatif. Sans logo, le nom de la boutique est affiché.")
 
     couleur_principale = models.CharField(
-        max_length=7, default="#1b45e0", validators=[couleur_hex],
+        max_length=7, default="#161617", validators=[couleur_hex],
         help_text="Boutons, liens et bandeau. Choisissez une couleur assez foncée : le texte dessus est blanc.")
     couleur_accent = models.CharField(
-        max_length=7, default="#ffb224", validators=[couleur_hex],
-        help_text="Étiquettes et mises en avant. Choisissez une couleur claire : le texte dessus est foncé.")
+        max_length=7, default="#e6e6e9", validators=[couleur_hex],
+        help_text="Icônes et détails sur fond noir. Choisissez une couleur claire : le texte dessus est foncé.")
 
     telephone = models.CharField("Téléphone", max_length=30, blank=True)
     whatsapp = models.CharField(
@@ -112,7 +112,7 @@ class Banniere(Planifiable):
     image = models.ImageField(
         upload_to='bannieres/', blank=True, null=True,
         help_text="Idéalement un PNG détouré, sur fond transparent, d'environ 900 × 700 px.")
-    couleur_fond = models.CharField(max_length=7, default="#0f1f4d", validators=[couleur_hex])
+    couleur_fond = models.CharField(max_length=7, default="#111112", validators=[couleur_hex])
     texte_clair = models.BooleanField(
         "Texte blanc", default=True, help_text="Décochez si la couleur de fond est claire.")
 

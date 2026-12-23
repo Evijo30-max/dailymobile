@@ -2,9 +2,9 @@
 {% block title %}{{ title }} | Daily Mobile{% endblock %}
 {% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }}</a></div>{% endblock %}
 {% block extrastyle %}{{ block.super }}<style>
-:root,html[data-theme=light]{--primary:#1b45e0;--secondary:#0f1f4d;--accent:#ffb224;--header-bg:#0f1f4d;--breadcrumbs-bg:#1b45e0;--link-fg:#1b45e0;--button-bg:#1b45e0;--button-hover-bg:#0f1f4d;--default-button-bg:#0f1f4d}
+:root,html[data-theme=light]{--primary:#161617;--secondary:#000000;--accent:#ffffff;--header-bg:#000000;--breadcrumbs-bg:#161617;--link-fg:#161617;--button-bg:#161617;--button-hover-bg:#000000;--default-button-bg:#000000}
 .dm{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 20px}
 .dm a{display:block;padding:16px;border:1px solid var(--hairline-color);border-radius:12px;color:var(--body-fg);text-decoration:none;background:var(--body-bg)}.dm a:hover{border-color:var(--link-fg)}
-.dm a,.dm a *{text-decoration:none!important}.dm b{display:block;font-size:26px;line-height:1.2}.dm .fait{background:#1b45e0;color:#fff;font-weight:600}.dm small{color:inherit;opacity:.8;display:block;font-weight:400}
+.dm a,.dm a *{text-decoration:none!important}.dm b{display:block;font-size:26px;line-height:1.2}.dm .fait{background:#161617;color:#fff;font-weight:600}.dm small{color:inherit;opacity:.8;display:block;font-weight:400}
 .rapide{max-width:760px}.rapide .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:16px}.rapide label{display:block;font-weight:600;margin-bottom:5px}.rapide input:not([type=radio]):not([type=file]),.rapide select,.rapide textarea{width:100%;box-sizing:border-box}.rapide .help{font-size:12px;margin:4px 0 0;padding:0}
 </style>{% endblock %}
