@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load boutique %}
+{% block title %}{{ boutique.nom }} — {{ boutique.slogan }}{% endblock %}
+{% block content %}
+<h1 class="sr">{{ boutique.nom }}</h1>
+<section class="une"{% if not boutique.afficher_reparation and not boutique.afficher_reprise %} style="grid-template-columns:1fr"{% endif %}>
+  {% if principales %}<div class="scene">{% for b in principales %}{% include "partiels/banniere.html" with premier=forloop.first %}{% endfor %}<div class="points"></div></div>{% endif %}
+  <div class="cote">
+    {% if boutique.afficher_reparation %}<a class="tuile" href="{% url 'web-demande-reparation' %}"><div><h3>Écran cassé, batterie fatiguée ?</h3><p>Décrivez la panne, on vous répond avec un devis.</p></div><span class="va">Réparer {% icone 'arrow' 19 %}</span>{% icone 'wrench' 150 %}</a>{% endif %}
+    {% if boutique.afficher_reprise %}<a class="tuile or" href="{% url 'web-reprise' %}"><div><h3>Votre ancien appareil a de la valeur</h3><p>Même usé, demandez une offre.</p></div><span class="va">Revendre {% icone 'arrow' 19 %}</span>{% icone 'swap' 150 %}</a>{% endif %}
+  </div>
+</section>
+
+{% if menu_categories %}<section class="bloc"><div class="titre"><h2>Que cherchez-vous ?</h2></div>
+<div class="cats">{% for c in menu_categories %}<a class="cat" href="{% url 'web-catalogue' %}?categorie={{ c.slug }}">{% icone c|icone_categorie 28 %}{{ c.nom }}</a>{% endfor %}<a class="cat" href="{% url 'web-catalogue' %}">{% icone 'grid' 28 %}Tout voir</a></div></section>{% endif %}
+
+{% if onglets %}<section class="bloc"><div class="titre"><h2>En boutique en ce moment</h2></div>
+<div class="tabs" role="tablist">{% for nom, lien, produits in onglets %}<button type="button" role="tab" aria-controls="t{{ forloop.counter }}" aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ nom }}</button>{% endfor %}</div>
+{% for nom, lien, produits in onglets %}<div id="t{{ forloop.counter }}" role="tabpanel"{% if not forloop.first %} hidden{% endif %}>
+<div class="rail">{% for p in produits %}{% include "partiels/carte.html" %}{% endfor %}</div><a class="lien" href="{% url 'web-catalogue' %}?{{ lien }}">Tout voir</a></div>{% endfor %}</section>{% endif %}
+
+{% if engagements %}<section class="bloc"><ul class="promesses">{% for e in engagements %}<li>{% icone e.icone 30 %}<div><b>{{ e.titre }}</b><span>{{ e.texte }}</span></div></li>{% endfor %}</ul></section>{% endif %}
+{% if secondaires %}<section class="bloc duo">{% for b in secondaires %}{% include "partiels/banniere.html" %}{% endfor %}</section>{% endif %}
+{% if marques %}<section class="bloc"><div class="titre"><h2>Par marque</h2></div><div class="noms">{% for m in marques %}<a href="{% url 'web-catalogue' %}?marque={{ m.pk }}">{{ m.nom }}</a>{% endfor %}</div></section>{% endif %}
+{% endblock %}

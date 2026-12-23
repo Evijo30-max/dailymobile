@@ -1,0 +1,12 @@
+{% load boutique %}<a class="carte" href="{% url 'web-produit-detail' p.slug %}">
+  <div class="photo">
+    {% if p.image_display_url %}<img src="{{ p.image_display_url }}" alt="" loading="lazy">{% else %}{% icone p.categorie_nom|icone_categorie 84 %}{% endif %}
+    <div class="marques-etat">{% if p.neuf %}<span class="pastille">Neuf</span>{% endif %}{% if p.occasion %}<span class="pastille">Occasion</span>{% endif %}</div>
+  </div>
+  <div class="bas">
+    <small>{{ p.id_marque.nom }}</small><h3>{{ p.nom }}</h3>
+    <div class="prix">{% if p.meilleure %}<small>{% if p.nb_offres > 1 %}dès{% else %}Prix{% endif %}</small><br><b>{{ p.meilleure.prix_vente|fcfa }}</b>
+      {% if p.economie > 0 %}<br><s>{{ p.meilleure.prix_compare|fcfa }}</s><br><span class="etiquette">−{{ p.economie|fcfa }}</span>{% endif %}
+      {% else %}<small>Indisponible pour le moment</small>{% endif %}</div>
+  </div>
+</a>

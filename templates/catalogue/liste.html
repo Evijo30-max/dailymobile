@@ -1,97 +1,20 @@
-{% extends "base.html" %}
-{% block title %}Catalogue — Dailymobile{% endblock %}
-
+{% extends "base.html" %}{% load boutique %}
+{% block title %}{{ categorie.nom|default:"Catalogue" }} — {{ boutique.nom }}{% endblock %}
 {% block content %}
-
-{# ===== Barre 1 : catégories principales ===== #}
-{% if categories_principales %}
-<nav class="category-bar">
-    <div class="category-bar-inner">
-        <a href="{% url 'web-catalogue' %}"
-           class="category-pill {% if not categorie_active %}active{% endif %}">
-            Tout
-        </a>
-        {% for cat in categories_principales %}
-        <a href="{% url 'web-catalogue' %}?categorie={{ cat.slug }}"
-           class="category-pill {% if categorie_active and categorie_active.slug == cat.slug or categorie_active.id_categorie_parent_id == cat.id_categorie %}active{% endif %}">
-            {{ cat.nom }}
-        </a>
-        {% endfor %}
-    </div>
-</nav>
-{% endif %}
-
-{# ===== Barre 2a : sous-catégories (Portable/Fixe ou types accessoires) ===== #}
-{% if show_subnav_categories %}
-<nav class="category-bar" style="top: 88px; border-top: none;">
-    <div class="category-bar-inner">
-        {% for sub in sous_categories %}
-        <a href="{% url 'web-catalogue' %}?categorie={{ sub.slug }}"
-           class="category-pill {% if categorie_active and categorie_active.id_categorie == sub.id_categorie %}active{% endif %}">
-            {{ sub.nom }}
-        </a>
-        {% endfor %}
-    </div>
-</nav>
-{% endif %}
-
-{# ===== Barre 2b/3 : marques ===== #}
-{% if show_subnav_marques and marques %}
-<nav class="category-bar" style="top: {% if show_subnav_categories %}132px{% else %}88px{% endif %}; border-top: none;">
-    <div class="category-bar-inner">
-        <a href="{% url 'web-catalogue' %}?categorie={{ categorie_active.slug }}"
-           class="category-pill {% if not marque_active %}active{% endif %}">
-            Toutes marques
-        </a>
-        {% for m in marques %}
-        <a href="{% url 'web-catalogue' %}?categorie={{ categorie_active.slug }}&marque={{ m.id_marque }}"
-           class="category-pill {% if marque_active and marque_active.id_marque == m.id_marque %}active{% endif %}">
-            {{ m.nom }}
-        </a>
-        {% endfor %}
-    </div>
-</nav>
-{% endif %}
-
-<section class="hero">
-    <h1>
-        {% if marque_active %}{{ marque_active.nom }}
-        {% elif categorie_active %}{{ categorie_active.nom }}
-        {% else %}Dailymobile{% endif %}
-    </h1>
-    <p class="subtitle">
-        {% if categorie_active and categorie_active.description %}
-            {{ categorie_active.description }}
-        {% else %}
-            Téléphones et ordinateurs. Vente et réparation à Douala.
-        {% endif %}
-    </p>
-</section>
-
-{% if produits %}
-<div class="products-grid">
-    {% for produit in produits %}
-    <a href="{% url 'web-produit-detail' produit.slug %}" class="product-card">
-        <div class="img-wrap">
-            {% if produit.image_display_url %}
-                <img src="{{ produit.image_display_url }}" alt="{{ produit.nom }}">
-            {% else %}
-                <div class="img-placeholder">Photo</div>
-            {% endif %}
-        </div>
-        <div class="info">
-            <p class="brand">{{ produit.id_marque.nom }}</p>
-            <h2>{{ produit.nom }}</h2>
-            {% if produit.description %}
-            <p class="desc">{{ produit.description|truncatewords:10 }}</p>
-            {% endif %}
-        </div>
-    </a>
-    {% endfor %}
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="{% url 'web-accueil' %}">Accueil</a> / <a href="{% url 'web-catalogue' %}">Catalogue</a>{% if rayon and rayon != categorie %} / <a href="?categorie={{ rayon.slug }}">{{ rayon.nom }}</a>{% endif %}</nav>
+<h1>{% if q %}Résultats pour « {{ q }} »{% elif categorie %}{{ categorie.nom }}{% elif marque %}{{ marque.nom }}{% else %}Tout le catalogue{% endif %}</h1>
+{% if categorie.description %}<p class="doux" style="margin-top:8px">{{ categorie.description }}</p>{% endif %}
+{% if sous_categories %}<div class="pilules"><a href="?categorie={{ rayon.slug }}"{% if categorie == rayon %} class="on"{% endif %}>Tout</a>{% for s in sous_categories %}<a href="?categorie={{ s.slug }}"{% if s == categorie %} class="on"{% endif %}>{{ s.nom }}</a>{% endfor %}</div>{% endif %}
+<div class="liste">
+  <aside class="filtres" aria-label="Filtres">{% include "partiels/filtres.html" %}</aside>
+  <section>
+    <div class="barre"><p class="doux">{{ page.paginator.count }} produit{{ page.paginator.count|pluralize }}</p>
+      <div style="display:flex;gap:8px"><button type="button" class="btn creux ouvre-filtres" data-ouvre="#filtres">{% icone 'filter' 20 %} Filtrer</button>
+      <select aria-label="Trier" onchange="location.href=this.value">{% for cle, nom in tris %}<option value="{% url_avec tri=cle %}"{% if cle == tri %} selected{% endif %}>{{ nom }}</option>{% endfor %}</select></div></div>
+    {% if page.object_list %}<div class="grille">{% for p in page.object_list %}{% include "partiels/carte.html" %}{% endfor %}</div>
+    {% if page.paginator.num_pages > 1 %}<nav class="pages" aria-label="Pages">{% if page.has_previous %}<a class="btn creux" href="{% url_avec page=page.previous_page_number %}">Précédent</a>{% endif %}<span>{{ page.number }} sur {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn creux" href="{% url_avec page=page.next_page_number %}">Suivant</a>{% endif %}</nav>{% endif %}
+    {% else %}<div class="vide">{% icone 'search' 48 %}<h2>Aucun produit trouvé</h2><p>Essayez avec moins de filtres ou un autre mot.</p><a class="btn" href="{% url 'web-catalogue' %}">Voir tout le catalogue</a></div>{% endif %}
+  </section>
 </div>
-{% else %}
-<p class="text-center" style="color: var(--text-secondary); padding: 80px 0;">
-    Aucun produit dans cette sélection.
-</p>
-{% endif %}
+<dialog class="tiroir droite" id="filtres" aria-label="Filtres"><header><h2>Filtrer</h2><button class="rond" type="button" data-ferme aria-label="Fermer">{% icone 'close' %}</button></header><div class="corps filtres" style="display:block">{% include "partiels/filtres.html" %}</div></dialog>
 {% endblock %}

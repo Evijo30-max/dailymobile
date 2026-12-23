@@ -9,7 +9,7 @@ from .models import Utilisateur
 class LoginWebView(View):
     def get(self, request):
         if request.user.is_authenticated:
-            return redirect('web-catalogue')
+            return redirect('web-accueil')
         return render(request, 'auth/login.html')
 
     def post(self, request):
@@ -31,20 +31,20 @@ class LoginWebView(View):
         request.session.cycle_key()
 
         messages.success(request, f"Bonjour {utilisateur.prenom} !")
-        return redirect('web-catalogue')
+        return redirect('web-accueil')
 
 
 class LogoutWebView(View):
     def get(self, request):
         logout(request)
         messages.success(request, "Vous êtes déconnecté.")
-        return redirect('web-catalogue')
+        return redirect('web-accueil')
 
 
 class RegisterWebView(View):
     def get(self, request):
         if request.user.is_authenticated:
-            return redirect('web-catalogue')
+            return redirect('web-accueil')
         return render(request, 'auth/register.html')
 
     def post(self, request):

@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Accueil</a> › <a href="{% url 'admin:catalogue_produit_changelist' %}">Produits</a> › Ajouter</div>{% endblock %}
+{% block content %}<form method="post" enctype="multipart/form-data" class="rapide">{% csrf_token %}
+{% if form.errors %}<p class="errornote">Vérifiez les champs signalés.</p>{{ form.non_field_errors }}{% endif %}
+<fieldset class="module"><h2>1. Le produit</h2><div class="g">{% for f in form %}{% if f.name in 'produit nom marque categorie description photo' %}<div class="c-{{ f.name }}">{{ f.label_tag }}{{ f }}{% if f.help_text %}<p class="help">{{ f.help_text }}</p>{% endif %}{{ f.errors }}</div>{% endif %}{% endfor %}</div></fieldset>
+<fieldset class="module"><h2>2. Ce que vous vendez</h2><div class="g">{% for f in form %}{% if f.name in 'type_offre stockage couleur prix_compare quantite etat imei' %}<div class="c-{{ f.name }}">{{ f.label_tag }}{{ f }}{% if f.help_text %}<p class="help">{{ f.help_text }}</p>{% endif %}{{ f.errors }}</div>{% endif %}{% endfor %}</div></fieldset>
+<div class="submit-row"><input type="submit" class="default" value="Mettre en ligne"><input type="submit" name="encore" value="Mettre en ligne et ajouter une autre version"></div></form>
+<script>(function(){var f=document.querySelector('.rapide'),v=function(n,o){var e=f.querySelector('.c-'+n);if(e)e.hidden=!o};
+function maj(){var n=!f.produit.value,o=f.type_offre.value==='OCCASION';['nom','marque','categorie','description'].forEach(function(x){v(x,n)});v('quantite',!o);v('etat',o);v('imei',o)}
+f.addEventListener('change',maj);maj()})()</script>{% endblock %}

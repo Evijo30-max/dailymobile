@@ -1,61 +1,16 @@
-{% extends "base.html" %}
-{% block title %}Commander — Dailymobile{% endblock %}
-
+{% extends "base.html" %}{% load boutique %}
+{% block title %}Commander — {{ boutique.nom }}{% endblock %}
 {% block content %}
-<section class="hero" style="padding: 48px 0 24px;">
-    <h1 style="font-size: 40px;">Commander</h1>
-    <p class="subtitle">Total articles · {{ total }} FCFA</p>
-</section>
-
-<div class="form-card" style="max-width: 480px;">
-    <form method="post">
-        {% csrf_token %}
-        <div class="form-group">
-            <label>Mode de réception</label>
-            <select name="mode_reception" id="mode" onchange="toggleLivraison()">
-                <option value="RETRAIT_BOUTIQUE">Retrait en boutique</option>
-                <option value="LIVRAISON">Livraison à domicile</option>
-            </select>
-        </div>
-
-        <div id="livraison-fields" style="display: none;">
-            <div class="form-group">
-                <label>Nom du destinataire</label>
-                <input type="text" name="nom_destinataire">
-            </div>
-            <div class="form-group">
-                <label>Téléphone</label>
-                <input type="text" name="telephone">
-            </div>
-            <div class="form-group">
-                <label>Ville</label>
-                <input type="text" name="ville_nom" placeholder="Douala, Yaoundé…">
-            </div>
-            <div class="form-group">
-                <label>Quartier</label>
-                <input type="text" name="quartier">
-            </div>
-            <div class="form-group">
-                <label>Adresse détaillée</label>
-                <textarea name="adresse_detail" rows="2"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Point de repère (optionnel)</label>
-                <input type="text" name="point_repere">
-            </div>
-        </div>
-
-        <button type="submit" class="btn" style="width: 100%; margin-top: 12px;">
-            Confirmer la commande
-        </button>
-    </form>
-</div>
-
-<script>
-function toggleLivraison() {
-    var mode = document.getElementById('mode').value;
-    document.getElementById('livraison-fields').style.display =
-        mode === 'LIVRAISON' ? 'block' : 'none';
-}
-</script>
-{% endblock %}
+<h1 style="margin-top:32px">Commander</h1>
+<form method="post" class="panier">{% csrf_token %}
+<div class="boite" style="margin:0;max-width:none">
+  <div class="champ"><label for="mode">Comment souhaitez-vous le recevoir ?</label><select name="mode_reception" id="mode"><option value="RETRAIT_BOUTIQUE">Je le retire en boutique</option><option value="LIVRAISON">Livraison à domicile</option></select></div>
+  <div id="livraison" hidden>
+    <div class="demi"><div class="champ"><label for="n">Nom du destinataire</label><input type="text" id="n" name="nom_destinataire" data-requis value="{{ user.prenom }} {{ user.nom }}"></div><div class="champ"><label for="t">Téléphone</label><input type="tel" id="t" name="telephone" data-requis value="{{ user.telephone|default:'' }}"></div></div>
+    <div class="demi"><div class="champ"><label for="vi">Ville</label><input type="text" id="vi" name="ville_nom" data-requis placeholder="Douala"></div><div class="champ"><label for="qu">Quartier</label><input type="text" id="qu" name="quartier" data-requis></div></div>
+    <div class="champ"><label for="ad">Adresse détaillée</label><textarea id="ad" name="adresse_detail" rows="2" data-requis></textarea></div>
+    <div class="champ"><label for="re">Point de repère (facultatif)</label><input type="text" id="re" name="point_repere"></div>
+    <p class="doux">Les frais de livraison dépendent de la ville. Ils s'ajoutent au total de la commande.</p>
+  </div></div>
+<aside class="recap">{% for l in lignes %}<p><span>{{ l.id_offre.id_variante.id_produit.nom }} × {{ l.quantite }}</span><span>{{ l.prix_unitaire|fcfa }}</span></p>{% endfor %}<p class="tot"><span>Articles</span><span>{{ total|fcfa }}</span></p><button class="btn large">Confirmer la commande</button></aside>
+</form>{% endblock %}

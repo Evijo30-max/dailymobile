@@ -1,51 +1,11 @@
-{% extends "base.html" %}
-{% block title %}Panier — Dailymobile{% endblock %}
-
+{% extends "base.html" %}{% load boutique %}
+{% block title %}Panier — {{ boutique.nom }}{% endblock %}
 {% block content %}
-<section class="hero" style="padding: 48px 0 32px;">
-    <h1 style="font-size: 40px;">Panier</h1>
-    <p class="subtitle">Vos articles sélectionnés</p>
-</section>
-
-{% if lignes %}
-<div style="background: var(--bg-alt); border-radius: var(--radius); overflow: hidden; max-width: 720px; margin: 0 auto;">
-    {% for ligne in lignes %}
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 28px; border-bottom: 1px solid var(--border); flex-wrap: wrap;">
-        <div>
-            <p style="font-size: 17px; font-weight: 600; letter-spacing: -0.02em;">
-                {{ ligne.id_offre.id_variante.id_produit.nom }}
-            </p>
-            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">
-                {{ ligne.id_offre.id_variante.nom }} · {{ ligne.quantite }} × {{ ligne.prix_unitaire }} FCFA
-            </p>
-        </div>
-        <div style="text-align: right;">
-            <p style="font-size: 17px; font-weight: 600;">
-                {{ ligne.quantite }} × {{ ligne.prix_unitaire }} FCFA
-            </p>
-            <form method="post" action="{% url 'web-supprimer-ligne' ligne.id_ligne_panier %}" style="margin-top: 8px;">
-                {% csrf_token %}
-                <button type="submit" style="background: none; border: none; color: #ff3b30; cursor: pointer; font-size: 13px;">
-                    Retirer
-                </button>
-            </form>
-        </div>
-    </div>
-    {% endfor %}
-
-    <div style="display: flex; justify-content: space-between; align-items: center; padding: 28px; flex-wrap: wrap; gap: 16px;">
-        <p style="font-size: 21px; font-weight: 600; letter-spacing: -0.02em;">
-            Total · {{ total }} FCFA
-        </p>
-        <a href="{% url 'web-checkout' %}" class="btn">Commander</a>
-    </div>
-</div>
-{% else %}
-<p class="text-center" style="color: var(--text-secondary); padding: 48px 0 24px;">
-    Votre panier est vide.
-</p>
-<p class="text-center">
-    <a href="{% url 'web-catalogue' %}" class="btn">Voir le catalogue</a>
-</p>
-{% endif %}
+<h1 style="margin-top:32px">Votre panier</h1>
+{% if lignes %}<div class="panier"><div class="lignes">{% for l in lignes %}{% with p=l.id_offre.id_variante.id_produit %}
+<div class="ligne"><a class="v" href="{% url 'web-produit-detail' p.slug %}">{% if p.image_display_url %}<img src="{{ p.image_display_url }}" alt="">{% else %}{% icone 'phone' 36 %}{% endif %}</a>
+<div><h3>{{ p.nom }}</h3><p class="doux">{{ l.id_offre.id_variante.nom }} · {{ l.id_offre.get_type_offre_display }}</p><p class="doux">Quantité : {{ l.quantite }}</p></div>
+<div class="fin"><b>{{ l.prix_unitaire|fcfa }}</b>{% if l.quantite > 1 %}<br><small class="doux">l'unité</small>{% endif %}<form method="post" action="{% url 'web-supprimer-ligne' l.id_ligne_panier %}">{% csrf_token %}<button class="retire">Retirer</button></form></div></div>{% endwith %}{% endfor %}</div>
+<aside class="recap"><p><span>Articles</span><span>{{ total|fcfa }}</span></p><p><span>Livraison</span><span class="doux">à l'étape suivante</span></p><p class="tot"><span>Total</span><span>{{ total|fcfa }}</span></p><a class="btn large" href="{% url 'web-checkout' %}">Commander</a></aside></div>
+{% else %}<div class="vide">{% icone 'cart' 48 %}<h2>Il est encore vide</h2><p>Trouvez votre prochain appareil dans le catalogue.</p><a class="btn" href="{% url 'web-catalogue' %}">Voir le catalogue</a></div>{% endif %}
 {% endblock %}

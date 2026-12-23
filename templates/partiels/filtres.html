@@ -1,0 +1,12 @@
+{% load boutique %}<form method="get" action="{% url 'web-catalogue' %}">
+{% if categorie %}<input type="hidden" name="categorie" value="{{ categorie.slug }}">{% endif %}{% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}<input type="hidden" name="tri" value="{{ tri }}">
+<fieldset><legend>Neuf ou occasion</legend>
+  <label class="choix"><input type="radio" name="type" value=""{% if not type_offre %} checked{% endif %}> Les deux</label>
+  <label class="choix"><input type="radio" name="type" value="NEUF"{% if type_offre == 'NEUF' %} checked{% endif %}> Neuf</label>
+  <label class="choix"><input type="radio" name="type" value="OCCASION"{% if type_offre == 'OCCASION' %} checked{% endif %}> Occasion</label></fieldset>
+<fieldset><legend>Prix (FCFA)</legend><div class="entre"><input type="text" inputmode="numeric" name="min" placeholder="Min" aria-label="Prix minimum" value="{{ pmin|default:'' }}"><input type="text" inputmode="numeric" name="max" placeholder="Max" aria-label="Prix maximum" value="{{ pmax|default:'' }}"></div>
+  <label class="choix" style="margin-top:8px"><input type="checkbox" name="promo" value="1"{% if promo %} checked{% endif %}> Prix réduits seulement</label></fieldset>
+{% if marques %}<fieldset><legend>Marque</legend><label class="choix"><input type="radio" name="marque" value=""{% if not marque %} checked{% endif %}> Toutes</label>{% for m in marques %}<label class="choix"><input type="radio" name="marque" value="{{ m.pk }}"{% if marque.pk == m.pk %} checked{% endif %}> {{ m.nom }}</label>{% endfor %}</fieldset>{% endif %}
+<button class="btn large">Appliquer</button>
+{% if filtres_actifs %}<p style="text-align:center;margin-top:14px"><a class="lien" href="{% url_avec marque=None type=None min=None max=None promo=None %}">Tout effacer</a></p>{% endif %}
+</form>

@@ -1,0 +1,14 @@
+{% extends "admin/index.html" %}{% load boutique %}
+{% block content %}
+{% tableau_de_bord as chiffres %}
+<div style="padding-bottom:8px"><h2>À traiter</h2><div class="dm">{% for nom, n, lien in chiffres %}<a href="{{ lien }}"><b>{{ n }}</b>{{ nom }}</a>{% endfor %}</div>
+<h2>Actions rapides</h2><div class="dm">
+<a class="fait" href="{% url 'admin:catalogue_produit_ajout_rapide' %}">+ Ajouter un produit<small>Photo, prix, stock : un seul écran</small></a>
+<a href="{% url 'admin:catalogue_offreproduit_changelist' %}">Prix et stocks<small>Modifiables dans la liste</small></a>
+<a href="{% url 'admin:core_annonce_changelist' %}">Bandeau défilant<small>Les annonces en haut du site</small></a>
+<a href="{% url 'admin:core_banniere_changelist' %}">Bannières<small>Images et textes de l'accueil</small></a>
+<a href="{% url 'admin:core_engagement_changelist' %}">Engagements<small>Le bandeau de confiance</small></a>
+<a href="{% url 'admin:core_parametressite_changelist' %}">Réglages<small>Nom, logo, couleurs, contacts</small></a>
+<a href="{% url 'web-accueil' %}" target="_blank">Voir le site<small>Nouvel onglet</small></a></div></div>
+{{ block.super }}
+{% endblock %}

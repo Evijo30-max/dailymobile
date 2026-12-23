@@ -1,65 +1,13 @@
-{% extends "base.html" %}
-{% block title %}Demande de réparation — Dailymobile{% endblock %}
-
-{% block content %}
-<section class="hero" style="padding: 48px 0 24px;">
-    <h1 style="font-size: 40px;">Réparation</h1>
-    <p class="subtitle">Décrivez l’appareil et le problème. Nous vous recontactons.</p>
-</section>
-
-<div class="form-card" style="max-width: 520px;">
-    <form method="post">
-        {% csrf_token %}
-
-        <div class="form-group">
-            <label>Nom complet *</label>
-            <input type="text" name="nom_client" required
-                   value="{% if user.is_authenticated %}{{ user.prenom }} {{ user.nom }}{% endif %}">
-        </div>
-
-        <div class="form-group">
-            <label>Téléphone *</label>
-            <input type="text" name="telephone_client" required
-                   value="{% if user.is_authenticated %}{{ user.telephone|default:'' }}{% endif %}">
-        </div>
-
-        <div class="form-group">
-            <label>Email (optionnel)</label>
-            <input type="email" name="email_client"
-                   value="{% if user.is_authenticated %}{{ user.email|default:'' }}{% endif %}">
-        </div>
-
-        <div class="form-group">
-            <label>Marque de l'appareil *</label>
-            <input type="text" name="marque" placeholder="Apple, Samsung, HP..." required>
-        </div>
-
-        <div class="form-group">
-            <label>Modèle *</label>
-            <input type="text" name="modele" placeholder="iPhone 13, Galaxy S21..." required>
-        </div>
-
-        <div class="form-group">
-            <label>Problème rencontré *</label>
-            <textarea name="motif_depot" rows="3" required
-                      placeholder="Écran cassé, ne s'allume plus, batterie..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>État physique actuel</label>
-            <textarea name="etat_physique_entree" rows="2"
-                      placeholder="Rayures, chocs, état général..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>Mode de prise en charge</label>
-            <select name="type_prise_en_charge">
-                <option value="DEPOT">Je dépose l'appareil en boutique</option>
-                <option value="COLLECTE">Je souhaite une collecte à domicile</option>
-            </select>
-        </div>
-
-        <button type="submit" class="btn" style="width: 100%;">Envoyer la demande</button>
-    </form>
-</div>
-{% endblock %}
+{% extends "base.html" %}{% load boutique %}
+{% block title %}Réparer un appareil — {{ boutique.nom }}{% endblock %}
+{% block content %}<div class="deux"><div><h1>Faites réparer votre appareil</h1><p class="doux" style="margin:14px 0 24px;font-size:18px">Décrivez la panne. Nous vous recontactons.</p>
+<ul class="pas"><li>{% icone 'chat' 28 %}<div><b>Vous décrivez le problème</b>Vous recevez une référence de dossier.</div></li><li>{% icone 'search' 28 %}<div><b>Nous examinons l'appareil</b>Vous recevez un devis avant toute intervention.</div></li><li>{% icone 'wrench' 28 %}<div><b>Vous acceptez, nous réparons</b>L'avancement se suit en ligne.</div></li></ul>
+<a class="btn creux" href="{% url 'web-suivi-reparation' %}">Suivre une réparation en cours</a></div>
+<div class="boite"><form method="post">{% csrf_token %}
+<div class="demi"><div class="champ"><label for="ma">Marque</label><input type="text" id="ma" name="marque" required placeholder="Samsung"></div><div class="champ"><label for="mo">Modèle</label><input type="text" id="mo" name="modele" required placeholder="Galaxy S21"></div></div>
+<div class="champ"><label for="pb">Que se passe-t-il ?</label><textarea id="pb" name="motif_depot" rows="3" required placeholder="Écran cassé, ne s'allume plus…"></textarea></div>
+<div class="champ"><label for="ep">État de l'appareil (facultatif)</label><textarea id="ep" name="etat_physique_entree" rows="2" placeholder="Rayures, chocs…"></textarea></div>
+<div class="champ"><label for="pc">Remise de l'appareil</label><select id="pc" name="type_prise_en_charge"><option value="DEPOT">Je le dépose en boutique</option><option value="COLLECTE">Je souhaite une collecte à domicile</option></select></div>
+<div class="demi"><div class="champ"><label for="nc">Votre nom</label><input type="text" id="nc" name="nom_client" required value="{% if est_client %}{{ user.prenom }} {{ user.nom }}{% endif %}"></div><div class="champ"><label for="tc">Téléphone</label><input type="tel" id="tc" name="telephone_client" required value="{% if est_client %}{{ user.telephone|default:'' }}{% endif %}"></div></div>
+<div class="champ"><label for="ec">Email (facultatif)</label><input type="email" id="ec" name="email_client" value="{% if est_client %}{{ user.email|default:'' }}{% endif %}"></div>
+<button class="btn large">Envoyer la demande</button></form></div></div>{% endblock %}

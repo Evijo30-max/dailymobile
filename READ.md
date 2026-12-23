@@ -23,3 +23,14 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
+```
+
+Créer un fichier `.env` à la racine : `SECRET_KEY`, `DEBUG`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`.
+
+```bash
+python manage.py migrate          # crée les tables du contenu du site (bandeau, bannières, réglages, reprises)
+python manage.py createsuperuser  # premier accès à /admin/
+python manage.py runserver
+```
+
+En production : `python manage.py collectstatic`, puis servir `staticfiles/` et `media/`.

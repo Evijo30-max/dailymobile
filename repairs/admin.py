@@ -41,6 +41,7 @@ class ReparationAdmin(admin.ModelAdmin):
     search_fields = ('reference', 'nom_client', 'telephone_client', 'email_client')
     list_editable = ('statut',)
     inlines = [AppareilInline, DiagnosticInline, DevisInline, CollecteInline]
+    readonly_fields = ('date_reception',)
     list_per_page = 25
 
     fieldsets = (

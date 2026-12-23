@@ -1,0 +1,4 @@
+{% load boutique %}<article class="ban{% if premier %} on{% endif %}{% if not b.texte_clair %} fonce{% endif %}" style="--b:{{ b.couleur_fond }}">
+  <div class="dit"><h2>{{ b.titre }}</h2>{% if b.texte %}<p>{{ b.texte }}</p>{% endif %}{% if b.bouton and b.lien %}<a class="btn" href="{{ b.lien }}">{{ b.bouton }}</a>{% endif %}</div>
+  {% if b.image %}<img class="vu" src="{{ b.image.url }}" alt="">{% elif principales and b.emplacement == "PRINCIPALE" %}<div class="motif">{% icone "phone" 270 %}</div>{% endif %}
+</article>

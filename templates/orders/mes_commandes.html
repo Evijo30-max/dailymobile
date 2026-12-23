@@ -1,37 +1,7 @@
-{% extends "base.html" %}
-{% block title %}Mes commandes — Dailymobile{% endblock %}
-
+{% extends "base.html" %}{% load boutique %}
+{% block title %}Mes commandes — {{ boutique.nom }}{% endblock %}
 {% block content %}
-<section class="hero" style="padding: 48px 0 32px;">
-    <h1 style="font-size: 40px;">Mes commandes</h1>
-    <p class="subtitle">Historique de vos achats</p>
-</section>
-
-{% if commandes %}
-<div style="background: var(--bg-alt); border-radius: var(--radius); overflow: hidden; max-width: 720px; margin: 0 auto;">
-    {% for cmd in commandes %}
-    <div style="padding: 24px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-        <div>
-            <p style="font-size: 17px; font-weight: 600; letter-spacing: -0.02em;">{{ cmd.reference }}</p>
-            <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">
-                {{ cmd.date_creation|date:"d/m/Y H:i" }} · {{ cmd.get_mode_reception_display }}
-            </p>
-        </div>
-        <div style="text-align: right;">
-            <p style="font-size: 17px; font-weight: 600;">{{ cmd.total }} FCFA</p>
-            <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">
-                {{ cmd.get_statut_display }}
-            </p>
-        </div>
-    </div>
-    {% endfor %}
-</div>
-{% else %}
-<p class="text-center" style="color: var(--text-secondary); padding: 48px 0;">
-    Aucune commande pour le moment.
-</p>
-<p class="text-center">
-    <a href="{% url 'web-catalogue' %}" class="btn">Voir le catalogue</a>
-</p>
-{% endif %}
+<h1 style="margin:32px 0 24px">Mes commandes</h1>
+{% if commandes %}<div class="lignes">{% for c in commandes %}<div class="ligne"><div><h3>{{ c.reference }}</h3><p class="doux">{{ c.date_creation|date:"j F Y" }} · {{ c.get_mode_reception_display }}</p></div><div class="fin"><b>{{ c.total|fcfa }}</b><br><span class="pastille">{{ c.get_statut_display }}</span></div></div>{% endfor %}</div>
+{% else %}<div class="vide">{% icone 'box' 48 %}<h2>Aucune commande</h2><p>Vos achats apparaîtront ici.</p><a class="btn" href="{% url 'web-catalogue' %}">Voir le catalogue</a></div>{% endif %}
 {% endblock %}

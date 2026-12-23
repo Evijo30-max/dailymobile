@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load boutique %}
+{% block title %}Suivre ma réparation — {{ boutique.nom }}{% endblock %}
+{% block content %}{% if dossier %}<div class="boite" style="max-width:820px"><p class="doux">{{ dossier.reference }}</p><h1>{{ appareil.marque }} {{ appareil.modele }}</h1><p style="margin-top:10px">Statut : <b>{{ dossier.get_statut_display }}</b> · reçu le {{ dossier.date_reception|date:"j F Y" }}</p>
+{% if etapes %}<ol class="etapes" style="list-style:none;padding:0">{% for nom, etat in etapes %}<li class="{{ etat }}">{{ nom }}</li>{% endfor %}</ol>{% endif %}<a class="btn creux" href="{% url 'web-suivi-reparation' %}">Chercher un autre dossier</a></div>
+{% else %}<div class="boite" style="max-width:480px"><h1>Suivre ma réparation</h1><p class="doux" style="margin:8px 0 22px">La référence vous a été donnée à l'envoi de la demande.</p><form method="post">{% csrf_token %}
+<div class="champ"><label for="r">Référence</label><input type="text" id="r" name="reference" required placeholder="REP-…" value="{{ reference|default:'' }}"></div><div class="champ"><label for="t">Téléphone du dossier</label><input type="tel" id="t" name="telephone" required></div><button class="btn large">Voir l'avancement</button></form></div>{% endif %}{% endblock %}
