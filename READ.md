@@ -34,3 +34,10 @@ python manage.py runserver
 ```
 
 En production : `python manage.py collectstatic`, puis servir `staticfiles/` et `media/`.
+
+## Données de démonstration
+
+```bash
+python manage.py charger_demo              # ajoute 7 produits fictifs
+python manage.py charger_demo --masquer    # les masque du site
+```
